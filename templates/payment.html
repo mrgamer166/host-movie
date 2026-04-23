@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+
+<div class="auth-card">
+
+<h2>💳 Payment</h2>
+
+<p><strong>Seats:</strong> {{ seats | join(', ') }}</p>
+<p><strong>Total:</strong> ₹{{ total }}</p>
+
+<form method="POST" action="/confirm-booking">
+
+    <!-- IMPORTANT: PASS SHOW ID -->
+    <input type="hidden" name="show_id" value="{{ show_id }}">
+
+    <!-- PASS SEATS -->
+    <input type="hidden" name="seats" value="{{ seats | join(',') }}">
+
+    <h3>Selected Seats:</h3>
+    <p>{{ seats | join(', ') }}</p>
+
+    <h3>Total Amount:</h3>
+    <p>₹{{ total }}</p>
+
+    <button type="submit">Confirm Booking</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

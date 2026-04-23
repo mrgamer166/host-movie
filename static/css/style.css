@@ -1,0 +1,658 @@
+/* ================= THEME VARIABLES ================= */
+
+/* LIGHT (default) */
+:root {
+    --bg: #f5f6fa;
+    --text: #333;
+    --card: #ffffff;
+    --navbar: #1e1e2f;
+    --accent: #ff4c29;
+    --navhov: #ffffff;
+    --ucard: #1e1e2f;
+    --utext: #ffffff;
+}
+
+/* DARK MODE */
+.dark-mode {
+    --bg: #121212;
+    --text: #f5f5f5;
+    --card: #1e1e2f;
+    --navbar: #1e1e2f;
+    --accent: #ff6b4a;
+    --navhov: #1e1e2f;
+    --ucard: #1e1e2f;
+    --utext: #ffffff;
+}
+
+/* ================= GLOBAL ================= */
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--navbar);
+    padding: 15px 30px;
+    color: white;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.nav-right a {
+    margin-left: 20px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-right a:hover {
+    color: #ff4c29;
+}
+
+/* ================= DROPDOWN (FIXED) ================= */
+
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    background: var(--ucard);
+    color: var(--utext);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* FIXED DROPDOWN */
+.dropdown-content {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 5px; /* prevents flicker gap */
+
+    background: var(--card);
+    min-width: 160px;
+    border-radius: 8px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+
+    /* smooth animation */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: all 0.2s ease;
+
+    z-index: 999;
+}
+
+/* KEEP OPEN */
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* links */
+.dropdown-content a {
+    display: block;
+    padding: 12px;
+    color: var(--text);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.dropdown-content a:hover {
+    background: var(--navhov);
+}
+
+/* ================= PAGE ================= */
+
+.page-content {
+    padding: 40px;
+    min-height: 80vh;
+}
+
+/* ================= AUTH (LOGIN & REGISTER) ================= */
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.auth-card {
+    background: var(--card);
+    padding: 40px;
+    width: 340px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.auth-card h2 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.auth-footer {
+    margin-top: 20px;
+}
+
+.auth-footer a {
+    color: #ff4c29;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ================= INPUT ================= */
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    background: var(--input-bg);
+    border: 1px solid #555;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff4c29;
+}
+
+/* ================= BUTTON ================= */
+
+button {
+    padding: 12px;
+    background: #ff4c29;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5b0edf;
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Only forms full width */
+.auth-card button,
+.booking-form button {
+    width: 100%;
+}
+
+/* ================= ERROR ================= */
+
+.error-message {
+    color: red;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+#username-status {
+    font-size: 13px;
+    margin-top: 5px;
+    text-align: left;
+}
+
+/* ================= MOVIES ================= */
+
+.movie-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.movie-card {
+    width: 220px;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.movie-card h3 {
+    margin: 10px;
+}
+
+.movie-card p {
+    margin: 10px;
+    font-size: 14px;
+}
+
+.movie-card button {
+    margin: 10px;
+}
+
+/* ================= BOOKING ================= */
+
+.booking-wrapper {
+    text-align: center;
+}
+
+.booking-title {
+    margin-bottom: 20px;
+}
+
+/* SCREEN */
+.screen {
+    margin: 20px auto;
+    width: 80%;
+    text-align: center;
+    padding: 10px;
+    background: #ccc;
+    color: black;
+    border-radius: 10px;
+}
+
+/* ROW */
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.row-label {
+    width: 30px;
+    font-weight: bold;
+}
+
+/* SEAT */
+.seat {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: #2ecc71;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 12px;
+}
+
+.seat:hover {
+    transform: scale(1.1);
+}
+
+.seat.selected {
+    background: #3498db;
+}
+
+.seat.booked {
+    background: #e74c3c;
+    cursor: not-allowed;
+}
+
+/* LEGEND */
+.legend {
+    margin: 20px 0;
+}
+
+.box {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin: 0 5px;
+    border-radius: 3px;
+}
+
+.available {
+    background: #2ecc71;
+}
+
+.selected {
+    background: #3498db;
+}
+
+.booked {
+    background: #e74c3c;
+}
+
+.booked:hover {
+    transform: scale(1.1);
+}
+
+/* FORM */
+.booking-form {
+    margin-top: 20px;
+}
+
+#selected-text {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    background: var(--navbar);
+    color: white;
+}
+
+/* SEARCH */
+.search-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* ADMIN */
+.admin-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.admin-form input {
+    padding: 10px;
+    margin: 5px;
+}
+
+.admin-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: var(--card);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    margin-top: 80px;
+    color: #666;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 16px;
+}
+
+/* group right items neatly */
+.nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* push everything right */
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+/* fix toggle button */
+#theme-toggle {
+    width: auto;
+    padding: 6px 10px;
+    margin-left: 10px;
+
+    background: transparent;
+    border-radius: 50%;
+    font-size: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#theme-toggle:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* BOOKING PAGE */
+.booking-page {
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* TITLE */
+.page-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* TABLE CONTAINER */
+.table-container {
+    overflow-x: auto;
+}
+
+/* TABLE */
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--card-bg);
+}
+
+/* HEADER */
+.booking-table thead {
+    background: var(--accent);
+    color: white;
+}
+
+/* CELLS */
+.booking-table th,
+.booking-table td {
+    padding: 14px;
+    text-align: center;
+}
+
+/* ROWS */
+.booking-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* HOVER EFFECT */
+.booking-table tbody tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* SEATS STYLE */
+.seats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.seats-cell {
+    color: #4CAF50;
+    letter-spacing: 1px;
+}
+
+/* EMPTY STATE */
+.no-bookings {
+    text-align: center;
+    margin-top: 50px;
+    opacity: 0.7;
+}
+
+.cancel-btn {
+    padding: 6px 12px;
+    background: #ff4c29;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cancel-btn:hover {
+    opacity: 0.8;
+}
+
+/* PAGE */
+.tickets-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* CONTAINER */
+.tickets-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* CARD */
+.ticket-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px;
+    border-radius: 12px;
+
+    background: var(--card);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+
+    position: relative;
+}
+
+/* LEFT SIDE */
+.ticket-left h3 {
+    margin-bottom: 8px;
+}
+
+.ticket-left span {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* RIGHT SIDE */
+.ticket-right {
+    display: flex;
+    align-items: center;
+}
+
+/* CANCEL BUTTON */
+.cancel-btn {
+    padding: 8px 16px;
+    background: #ff4c29;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cancel-btn:hover {
+    opacity: 0.8;
+}
+
+/* EMPTY */
+.no-bookings {
+    text-align: center;
+    margin-top: 50px;
+    opacity: 0.7;
+}
+
+.aisle {
+    width: 30px;
+}
+
+/* ADMIN SEAT PAGE FIX */
+.admin-seat-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    margin-top: 30px;
+}
+
+/* make seats bigger for admin */
+.admin-seat-container .seat {
+    width: 45px;
+    height: 45px;
+}
+
+.shows-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.show-times {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.time-btn {
+    background: #1e1e2f;
+    border: 1px solid #444;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.time-btn:hover {
+    background: #ff4d2d;
+}
